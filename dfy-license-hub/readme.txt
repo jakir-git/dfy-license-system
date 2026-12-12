@@ -10,16 +10,21 @@ Install on ONE internal BuddyBoss WordPress site (https). Client sites run
    define( 'DFY_LICENSE_ENC_KEY', '<a long random string>' );
 2. DFY Licenses → Licenses (optional): agency keys for Elementor Pro, Gravity
    Forms, LearnDash (plus its account email), WP Fusion, AutomatorWP Pro,
-   WP All Import Pro. Only needed for plugins that are NOT licensed on the
-   client site yet; licenses you activated by hand are taken over.
-3. DFY Licenses → Settings: notification email. Test mode is ON at first:
-   expired sites are only logged. Turn it off once the log looks right.
+   WP All Import Pro, and the SolidWP username + password for Restrict
+   Content Pro (the password is never sent to client sites). Only needed for
+   plugins that are NOT licensed on the client site yet; licenses you
+   activated by hand are taken over.
+3. DFY Licenses → Settings: notification email, customer reminder emails
+   (Test / Live / Off) and the customer contact link. Test mode is ON at
+   first: expired sites are only logged. Turn it off once the log looks
+   right.
 
 == Per DFY project ==
 
 1. Install and activate DFY License Manager on the client site.
-2. DFY Licenses → Add site: client site URL, customer name, Asana link
-   (reference only) → "Add site".
+2. DFY Licenses → "+ Add site": site URL, Asana project link, project
+   name, customer name and email (filled from Asana when left empty) →
+   "Add site and create connection code".
    The hub asks the site to connect; the site proves it is that URL and the
    licenses are activated straight away. The 1-year period starts now.
    (If the plugin is installed after the site was added, it connects by
@@ -34,11 +39,17 @@ Install on ONE internal BuddyBoss WordPress site (https). Client sites run
 
 == What happens next ==
 
-* 30 and 7 days before the end: email to the DFY team; the client's admins
-  see a notice in wp-admin.
+* 30 and 7 days before the end: email to the DFY team, a reminder email
+  to the customer (see Settings → Customer reminder emails), and a popup
+  for the client's admins in wp-admin.
 * After 1 year: the client site disconnects every DFY license (the premium
-  plugins themselves stay active), reports back, and deletes DFY License
-  Manager.
+  plugins themselves stay active) and reports back. DFY License Manager
+  stays installed and connected and shows the customer that the licenses
+  have ended. "Activate licenses" on the hub turns them on again (a new
+  1-year period starts if the old one has ended).
+* Older projects ("Keep licenses" on the site's Details, set for sites
+  whose start date came from the site or the completed list): licenses are
+  never removed automatically; only "Deactivate licenses" removes them.
 * If the client site does not do it within 2 days, the hub removes the site
   from each vendor directly.
 * Customer deactivates/deletes DFY License Manager early: licenses are
@@ -46,13 +57,16 @@ Install on ONE internal BuddyBoss WordPress site (https). Client sites run
 * Site stops checking in (plugin deleted by FTP, site gone): alert after
   3 days, licenses removed from the vendors after 7 days.
 * Customer replaced a key with their own: their license is left alone.
+* Restrict Content Pro 3.3.x or older cannot be licensed through SolidWP:
+  the site shows "update to 3.5 or later" until it is updated.
 * Staging/local copies of a site are ignored.
 * Sites tab: search (name, URL, Asana link), filter by status and by
   month/year of the start date, expiry date or date added, and sort by any
   date column. Each row has: Asana ↗ (the project link), Set start date
   (licenses then expire 1 year later; the site is told straight away) and
   Deactivate licenses (removes every DFY license now, also in test mode;
-  the premium plugins stay active).
+  the premium plugins stay active). Status labels: Active, Expires soon
+  (within 30 days), Expired, Not connected yet, Licenses deactivated.
 * Elementor Pro (Agency plan): no key needed. On the client site use
   Elementor → License → Connect & Activate with the DFY account; DFY
   License Manager takes it over within a minute. After the year the license
@@ -63,12 +77,13 @@ All the numbers above are on the Settings tab. Each site has a full log.
 
 == Completed sites for reference ==
 
-Add site → "Add completed sites for reference": one per line
+Settings → "Add completed sites for reference": one per line
   Name | completion date (YYYY-MM-DD) | Asana or Pipefy link | client | site URL
-They show as "Reference only" with start/end dates; the team gets an email
-when a year ends so the licenses can be removed by hand. "Track with DFY
-License Manager" (on the site page) switches one to normal tracking once the
-plugin is installed there.
+They show with start/end dates and "no DFY License Manager" (status filter
+"Without DFY License Manager"); the team gets an email when a year ends so
+the licenses can be removed by hand, then clicks "Mark removed".
+"Track with DFY License Manager" (on the site page) switches one to normal
+tracking once the plugin is installed there.
 
 == Customer details and export ==
 

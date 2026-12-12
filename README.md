@@ -1,7 +1,8 @@
 # DFY License System
 
 Two WordPress plugins that manage the premium plugin licenses BuddyBoss DFY includes for one year
-(Elementor Pro, Gravity Forms, LearnDash, WP Fusion, AutomatorWP Pro, WP All Import Pro).
+(Elementor Pro, Gravity Forms, LearnDash, WP Fusion, AutomatorWP Pro, WP All Import Pro,
+Restrict Content Pro via SolidWP).
 
 | Plugin | Installed on | Does |
 |---|---|---|
