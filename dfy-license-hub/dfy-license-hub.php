@@ -2,7 +2,7 @@
 /**
  * Plugin Name: DFY License Hub
  * Description: Central control for BuddyBoss DFY premium licenses. Starts each site's 1-year period when it connects, tells the DFY License Manager on the client site when to remove licenses, and removes them directly from the vendors if the site stops reporting.
- * Version:     1.15.0
+ * Version:     1.16.0
  * Author:      BuddyBoss DFY
  * Requires PHP: 7.4
  * Requires at least: 6.0
@@ -10,7 +10,7 @@
  */
 if ( ! defined( 'ABSPATH' ) ) exit;
 
-define( 'DFY_LH_VERSION', '1.15.0' );
+define( 'DFY_LH_VERSION', '1.16.0' );
 define( 'DFY_LH_FILE', __FILE__ );
 define( 'DFY_LH_DIR', __DIR__ );
 
@@ -21,6 +21,7 @@ require_once DFY_LH_DIR . '/includes/class-lh-engine.php';
 require_once DFY_LH_DIR . '/includes/class-lh-asana.php';
 require_once DFY_LH_DIR . '/includes/class-lh-email.php';
 require_once DFY_LH_DIR . '/includes/class-lh-rest.php';
+require_once DFY_LH_DIR . '/includes/class-lh-agent-rest.php';
 require_once DFY_LH_DIR . '/includes/class-lh-admin.php';
 
 register_activation_hook( __FILE__, function () {
@@ -60,6 +61,7 @@ add_action( 'dfy_lh_cron_test', function ( $to, $queued ) {
     update_option( 'dfy_lh_cron_test', [ 'queued' => (int) $queued, 'ran' => time(), 'to' => $to, 'mail' => (bool) $ok ], false );
 }, 10, 2 );
 add_action( 'rest_api_init', [ 'DFY_LH_Rest', 'routes' ] );
+DFY_LH_Agent_Rest::init(); // DFY Agent: add a site / read its status with an Application Password
 // If the hub site uses BuddyBoss "Private REST APIs", client sites must still reach these (they check their own code / signature).
 add_filter( 'bb_exclude_endpoints_from_restriction', function ( $endpoints ) {
     return array_merge( (array) $endpoints, [ '/dfy-lh/v1/connect', '/dfy-lh/v1/claim', '/dfy-lh/v1/heartbeat', '/dfy-lh/v1/event' ] );
