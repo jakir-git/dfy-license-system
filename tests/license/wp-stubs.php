@@ -61,7 +61,10 @@ class WP_REST_Request {
     function __construct( $b, $h ) { $this->b = $b; $this->h = []; foreach ( $h as $k => $v ) $this->h[ str_replace( '-', '_', strtolower( $k ) ) ] = $v; }
     function get_body() { return $this->b; }
     function get_header( $k ) { return $this->h[ $k ] ?? null; }
+    function get_json_params() { return json_decode( (string) $this->b, true ); }
+    function get_param( $k ) { return $this->h[ 'param_' . $k ] ?? null; }   // query params: pass as header "param_<name>"
 }
+class WP_REST_Response { public $data, $status, $headers = []; function __construct( $d = null, $s = 200 ) { $this->data = $d; $this->status = $s; } function get_data() { return $this->data; } function header( $k, $v ) { $this->headers[ $k ] = $v; } }
 
 class FakeWpdb {
     public $prefix = 'wp_', $insert_id = 0, $rows = [], $usermeta = 'wp_usermeta', $posts = 'wp_posts', $users = 'wp_users';

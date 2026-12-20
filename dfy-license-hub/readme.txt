@@ -97,3 +97,27 @@ tracking once the plugin is installed there.
   with the current search / status / month / year filters (e.g. status
   "Active" or "Ended / expired"): name, customer, email, URL, status, dates,
   days left, needs-action note, licenses, project link.
+
+== DFY Agent (REST, version 1.16.0) ==
+
+The DFY Agent automation can add a site and check it, signed in as an
+Administrator with a WordPress Application Password (Basic auth):
+
+* POST /wp-json/dfy-lh/v1/agent/sites
+  JSON: site_url (required), asana, label, client, email (optional).
+  Same as "+ Add site": duplicate check (www and trailing slash ignored), a
+  closed entry is reopened, customer details filled from Asana when a token
+  is set, then the site is asked to connect straight away. A site that is
+  already listed (and not closed) is returned unchanged with existing: true,
+  so calling it twice is safe.
+* GET /wp-json/dfy-lh/v1/agent/sites?url=https://client.example.com
+  Status of one site.
+
+Both answer: id, existing, label, site_url, status, connected,
+licenses_active (slugs), connection_code (only while not connected) and
+hub_link. Errors: 400 without a URL, 404 for an unknown site, 401/403 for a
+user who is not an Administrator.
+
+Hosts that drop the Authorization header: send the same "Basic …" value in
+an X-DFY-Agent-Auth header. To turn the routes off, add
+define( 'DFY_LH_AGENT_REST_DISABLE', true ); to wp-config.php.

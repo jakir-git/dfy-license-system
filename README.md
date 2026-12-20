@@ -30,6 +30,7 @@ Plain PHP, no WordPress needed (WordPress and the vendor plugins are stubbed):
 php tests/license/run.php .
 php tests/license/admin-actions.php .
 php tests/license/admin-smoke.php .
+php tests/license/agent-rest.php .     # DFY Agent REST routes (Hub 1.16.0)
 ```
 
 `shared/` holds the classes used by both plugins; `build.sh` copies them into each plugin.
