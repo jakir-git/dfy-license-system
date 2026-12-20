@@ -23,7 +23,7 @@ Vendors handled (slug → label), defined in `shared/class-dfy-license-remote.ph
 
 ## 2. Repository
 
-- GitHub `jakir-git/dfy-license-system`. `main` = Hub 1.15.0 / Manager 1.11.1; branch `hub-1.16.0-agent-rest` = Hub 1.16.0 (DFY Agent REST) until it is merged.
+- GitHub `jakir-git/dfy-license-system`, branch `main` = Hub 1.16.0 / Manager 1.11.1.
 - `dist/` (built zips) and `dfy-license-manager/hub-config.php` are gitignored. After a fresh clone:
   `cp dfy-license-manager/hub-config.example.php dfy-license-manager/hub-config.php` and set the hub address
   (`https://<hub site>/wp-json/dfy-lh/v1/`) before `./build.sh`.
@@ -144,7 +144,7 @@ Bad signature → Manager wipes its hub/secret ("Removed from DFY License Hub") 
 | 33581c8 | 2026-11-18 | 1.12.0 | 1.10.0 | DFY_LICENSE_ENC_KEY switch-over, WP-Cron check, reminders |
 | 6a50a6b | 2026-11-18 | 1.13.0 | – | designed HTML reminder email with booking button |
 | af93c8e | 2026-11-19 | 1.15.0 | 1.11.1 | BuddyBoss-colored admin UI, Active/Expires soon/Expired labels, Add-site popup, website in reminder email, Uncanny Automator Pro dropped from Licenses page, Restrict Content Pro via SolidWP login; 1.11.1 = clearer "update RCP to 3.5+" message |
-| (branch) | 2026-12-20 | 1.16.0 | – | DFY Agent REST routes `agent/sites` + `tests/license/agent-rest.php` |
+| 784df70 (PR #1) | 2026-12-20 | 1.16.0 | – | DFY Agent REST routes `agent/sites` + `tests/license/agent-rest.php` |
 
 ## 6. Rules (must follow)
 - **Never** put license keys, SolidWP password, Asana token/links, customer names/emails, `hub-config.php`, CSV exports or client data in Git, chat output, or test fixtures.
@@ -159,4 +159,4 @@ Bad signature → Manager wipes its hub/secret ("Removed from DFY License Hub") 
 ## 7. Continuing in a new chat
 
 "Continue the DFY License System (Hub 1.16.0 + Manager 1.11.1) from GitHub `jakir-git/dfy-license-system`. Read DEVELOPER-NOTES.md first."
-Then clone, check out the newest branch, recreate `hub-config.php`, run the four tests, and only then change code.
+Then clone, recreate `hub-config.php`, run the four tests, and only then change code.
